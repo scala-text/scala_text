@@ -10,7 +10,7 @@ workflows:
         - 'actions/setup-java@v6.3.0'
         - 'actions/setup-node@v7.1.0'
         - 'coursier/cache-action@v9.0.1'
-        - 'frabert/replace-string-action@v2.5'
+        - 'frabert/replace-string-action@v2.5.2'
         - 'jamesives/github-pages-deploy-action@v4.9.0'
         - 'sbt/setup-sbt@v1.5.16'
     '.github/workflows/scala-steward.yml':
@@ -84,9 +84,9 @@ dependencies:
         commit: 'sha1-ee0650f98295f27a505e4bfd284c9bfaa913a465'
         owner_id: 24917177
         repo_id: 287573200
-    'frabert/replace-string-action@v2.5':
-        ref: 'v2.5'
-        commit: 'sha1-b6828c5a4cb6371753ff873b0d1c4c4fbd9a63cb'
+    'frabert/replace-string-action@v2.5.2':
+        ref: 'v2.5.2'
+        commit: 'sha1-fc6c5eb9238279ae230de582075b1a29f93cfa6b'
         owner_id: 1268384
         repo_id: 221776059
     'jamesives/github-pages-deploy-action@v4.9.0':
