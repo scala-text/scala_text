@@ -93,7 +93,7 @@ jobs:
       if: ${{ github.repository_owner == 'scala-text' && github.ref == 'refs/heads/master' && github.event_name == 'push' }}
       uses: actions/create-github-app-token@v3.4.0
       with:
-        app-id: 89662
+        client-id: 89662
         private-key: ${{ secrets.SCALA_TEXT_BOT_KEY }}
         owner: ${{ github.repository_owner }}
         repositories: scala_text_pdf
