@@ -6,7 +6,7 @@
         <title>クラス · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -527,7 +527,7 @@ p1 + p2
 }
 
 <span class="hljs-keyword">val</span> adder = <span class="hljs-keyword">new</span> <span class="hljs-type">Adder</span>()
-<span class="hljs-comment">// adder: Adder = repl.MdocSession$MdocApp$Adder$1@ee01038</span>
+<span class="hljs-comment">// adder: Adder = repl.MdocSession$MdocApp$Adder$1@c0fce8b</span>
 
 adder.add(<span class="hljs-number">2</span>)(<span class="hljs-number">3</span>)
 <span class="hljs-comment">// res1: Int = 5</span>
@@ -535,10 +535,10 @@ adder.add(<span class="hljs-number">2</span>)(<span class="hljs-number">3</span>
 <span class="hljs-comment">// 古いScalaではメソッドを部分適用して関数にするには _ が必要だったが、</span>
 <span class="hljs-comment">// 最新のScalaでは必要なく、むしろ _ を書くと警告になる</span>
 <span class="hljs-keyword">val</span> funOldSyntax: <span class="hljs-type">Int</span> =&gt; <span class="hljs-type">Int</span> = adder.add(<span class="hljs-number">2</span>) _
-<span class="hljs-comment">// funOldSyntax: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10781/0x00007f35b97a5c00@19642b9a</span>
+<span class="hljs-comment">// funOldSyntax: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10765/0x00007d95f179dc00@38eafd83</span>
 
 <span class="hljs-keyword">val</span> fun: <span class="hljs-type">Int</span> =&gt; <span class="hljs-type">Int</span> = adder.add(<span class="hljs-number">2</span>)
-<span class="hljs-comment">// fun: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10782/0x00007f35b97a6000@45176065</span>
+<span class="hljs-comment">// fun: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10766/0x00007d95f179e000@107ace85</span>
 fun(<span class="hljs-number">3</span>)
 <span class="hljs-comment">// res2: Int = 5</span>
 </code></pre>
@@ -549,13 +549,13 @@ fun(<span class="hljs-number">3</span>)
 }
 
 <span class="hljs-keyword">val</span> adder = <span class="hljs-keyword">new</span> <span class="hljs-type">Adder</span>()
-<span class="hljs-comment">// adder: Adder = repl.MdocSession$MdocApp$Adder$2@333a439d</span>
+<span class="hljs-comment">// adder: Adder = repl.MdocSession$MdocApp$Adder$2@1c3d84f7</span>
 
 adder.add(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>)
 <span class="hljs-comment">// res3: Int = 5</span>
 
 <span class="hljs-keyword">val</span> fun: <span class="hljs-type">Int</span> =&gt; <span class="hljs-type">Int</span> = adder.add(<span class="hljs-number">2</span>, _)
-<span class="hljs-comment">// fun: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10783/0x00007f35b97a6e80@99017bb</span>
+<span class="hljs-comment">// fun: Function1[Int, Int] = repl.MdocSession$MdocApp$$Lambda$10767/0x00007d95f179ee80@7ce42303</span>
 fun(<span class="hljs-number">3</span>)
 <span class="hljs-comment">// res4: Int = 5</span>
 </code></pre>
@@ -620,17 +620,17 @@ Scalaではトレイトという仕組みで複数の実装の継承を実現し
 [error]   def print(): Unit = {
 [error]       ^
 [error] one error found
-</code></pre><p>このような仕組みのない言語ではしばしば、気付かずに既存のメソッドをオーバーライドするつもりで新しいメソッドを定義してしまうというミスがありますが、
+</code></pre>
+<p>このような仕組みのない言語ではしばしば、気付かずに既存のメソッドをオーバーライドするつもりで新しいメソッドを定義してしまうというミスがありますが、
 Scalaでは<code>override</code>キーワードを使って言語レベルでこの問題に対処しているのです。</p>
-<h3 id="class_ex1"><a name="class_ex1" class="plugin-anchor" href="#class_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="class_ex1"><a name="class_ex1" class="plugin-anchor" href="#class_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p>全てが <code>Int</code> 型の <code>x</code> 、 <code>y</code> 、 <code>z</code> という名前を持った、3次元座標を表す <code>Point3D</code> クラスを定義してください。 <code>Point3D</code> クラスは次のようにして使うことができなければいけません。</p>
 <pre><code class="lang-scala"><span class="hljs-keyword">val</span> p = <span class="hljs-keyword">new</span> <span class="hljs-type">Point3D</span>(<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>)
 println(p.x) <span class="hljs-comment">// 10</span>
 println(p.y) <span class="hljs-comment">// 20</span>
 println(p.z) <span class="hljs-comment">// 30</span>
 </code></pre>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Point3D</span>(<span class="hljs-params">val x: <span class="hljs-type">Int</span>, val y: <span class="hljs-type">Int</span>, val z: <span class="hljs-type">Int</span></span>)</span>
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Point3D</span>(<span class="hljs-params">val x: <span class="hljs-type">Int</span>, val y: <span class="hljs-type">Int</span>, val z: <span class="hljs-type">Int</span></span>)</span>
 </code></pre>
 <h4 id="解説"><a name="解説" class="plugin-anchor" href="#解説"><i class="fa fa-link" aria-hidden="true"></i></a>解説</h4>
 <p>プライマリコンストラクタの引数として座標の値を渡し、それをそのまま取り出しているので、プライマリコンストラクタの引数に <code>val</code> を付けるのが最も簡単です。別解として、以下のように別途 <code>val</code> でフィールドを定義することも可能ですが、今回あえてそうする意味は少ないでしょう。 </p>
@@ -640,8 +640,7 @@ println(p.z) <span class="hljs-comment">// 30</span>
   <span class="hljs-keyword">val</span> z: <span class="hljs-type">Int</span> = z_
 }
 </code></pre>
-</div>
-<h3 id="class_ex2"><a name="class_ex2" class="plugin-anchor" href="#class_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+</div><h3 id="class_ex2"><a name="class_ex2" class="plugin-anchor" href="#class_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p>次の抽象クラス <code>Shape</code> を継承して、 <code>Rectangle</code> クラス（長方形クラス）と<code>Circle</code> クラス（円クラス）を定義してください。また、<code>area</code> メソッドをオーバーライドして、ただしく面積が計算できるように定義してください。なお、長方形の面積は幅を<code>w</code>、高さを<code>h</code>とすると、<code>w * h</code>で求めることができます。円の面積は、半径を<code>r</code>とすると、<code>r * r * math.Pi</code> で求めることができます。</p>
 <pre><code class="lang-scala"><span class="hljs-keyword">abstract</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Shape</span> </span>{
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">area</span></span>: <span class="hljs-type">Double</span>
@@ -654,8 +653,7 @@ println(shape.area)
 shape = <span class="hljs-keyword">new</span> <span class="hljs-type">Circle</span>(<span class="hljs-number">2.0</span>)
 println(shape.area)
 </code></pre>
-<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">abstract</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Shape</span> </span>{
+<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">abstract</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Shape</span> </span>{
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">area</span></span>: <span class="hljs-type">Double</span>
 }
 <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Rectangle</span>(<span class="hljs-params">val width: <span class="hljs-type">Double</span>, val height: <span class="hljs-type">Double</span></span>) <span class="hljs-keyword">extends</span> <span class="hljs-title">Shape</span> </span>{
@@ -667,8 +665,7 @@ println(shape.area)
 </code></pre>
 <h4 id="解説"><a name="解説" class="plugin-anchor" href="#解説"><i class="fa fa-link" aria-hidden="true"></i></a>解説</h4>
 <p><code>Rectangle</code>と<code>Circle</code>クラスが<code>Shape</code>クラスを継承して、それぞれで<code>area: Double</code>メソッドをオーバーライドしています。この場合、<code>Shape</code>の<code>area</code>は抽象メソッドなので<code>override</code>は必須ではありませんが、つけた方が良いでしょう。</p>
-</div>
-<blockquote id="fn_1">
+</div><blockquote id="fn_1">
 <sup>1</sup>. このように継承などにより型に親子関係を作り、複数の型に共通のインタフェースを持たせることをサブタイピング・ポリモーフィズムと呼びます。Scalaでは他にも構造的部分型というサブタイピング・ポリモーフィズムの機能がありますが、実際に使われることが少ないため、このテキストでは説明を省略しています。<a href="#reffn_1" title="Jump back to footnote [1] in the text."> ↩</a>
 </blockquote>
 </body></html>
@@ -712,7 +709,7 @@ println(shape.area)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"クラス","level":"1.9","depth":1,"next":{"title":"オブジェクト","level":"1.10","depth":1,"path":"object.md","ref":"object.md","articles":[]},"previous":{"title":"Scalaの制御構文","level":"1.8","depth":1,"path":"control-syntax.md","ref":"control-syntax.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"class.md","mtime":"2026-12-02T10:59:24.162Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"クラス","level":"1.9","depth":1,"next":{"title":"オブジェクト","level":"1.10","depth":1,"path":"object.md","ref":"object.md","articles":[]},"previous":{"title":"Scalaの制御構文","level":"1.8","depth":1,"path":"control-syntax.md","ref":"control-syntax.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"class.md","mtime":"2026-12-03T09:43:35.344Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -730,11 +727,11 @@ println(shape.area)
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

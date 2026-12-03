@@ -6,7 +6,7 @@
         <title>Implicit · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -510,12 +510,11 @@
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">smile</span></span>: <span class="hljs-type">String</span> = src + <span class="hljs-string">":-)"</span>
 }
 </code></pre>
-<h3 id="implicit_ex1"><a name="implicit_ex1" class="plugin-anchor" href="#implicit_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="implicit_ex1"><a name="implicit_ex1" class="plugin-anchor" href="#implicit_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p><code>Int</code>から<code>BigInt</code>へのimplicit conversionのように、利用者にとって便利になるimplicit conversionを考えて定義してみてください。そのimplicit conversionにはどのような利点と欠点があるかを答えてください。</p>
-<h3 id="implicit_ex2"><a name="implicit_ex2" class="plugin-anchor" href="#implicit_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="implicit_ex2"><a name="implicit_ex2" class="plugin-anchor" href="#implicit_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p>既存のクラスの利用を便利にするような形で、enrich my libraryパターンを適用してみましょう。どのような場面で役に立つでしょうか？</p>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-class"><span class="hljs-keyword">object</span> <span class="hljs-title">Taps</span> </span>{
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-class"><span class="hljs-keyword">object</span> <span class="hljs-title">Taps</span> </span>{
   <span class="hljs-keyword">implicit</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Tap</span>[<span class="hljs-type">T</span>](<span class="hljs-params">self: <span class="hljs-type">T</span></span>) </span>{
     <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">tap</span></span>[<span class="hljs-type">U</span>](block: <span class="hljs-type">T</span> =&gt; <span class="hljs-type">U</span>): <span class="hljs-type">T</span> = {
       block(self) <span class="hljs-comment">//値は捨てる</span>
@@ -534,8 +533,7 @@
 <span class="hljs-comment">// dlroW ,olleH</span>
 </code></pre>
 <p>定義した<code>tap()</code>メソッドはRubyなどの言語にありますが、メソッドチェインの中でデバッグプリントをはさみたいときに役に立ちます。</p>
-</div>
-<h4 id="implicit_ex3"><a name="implicit_ex3" class="plugin-anchor" href="#implicit_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h4>
+</div><h4 id="implicit_ex3"><a name="implicit_ex3" class="plugin-anchor" href="#implicit_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><a href="https://www.scala-lang.org/api/current/index.html" target="_blank">Scala標準ライブラリ</a>の中からenrich my libraryが使われている例を1つ以上見つけてください。どのような時に便利でしょうか？</p>
 <h2 id="implicit-parameter（文脈引き渡し）"><a name="implicit-parameter（文脈引き渡し）" class="plugin-anchor" href="#implicit-parameter（文脈引き渡し）"><i class="fa fa-link" aria-hidden="true"></i></a>Implicit parameter（文脈引き渡し）</h2>
 <p>implicit parameterは主に2つの目的で使われます。1つ目の目的は、あちこちのメソッドに共通で渡されるオブジェクト（たとえば、ソケットやデータベースのコネクション）を明示的に引き渡すのを省略することです。</p>
@@ -543,7 +541,8 @@
 <pre><code>def readRecordsFromTable(columnName: String, tableName: String, connection: Connection): List[Record]
 def writeRecordsToTable(record: List[Record], tableName: String, connection: Connection): Unit
 def readAllFromTable(tableName: String, connection: Connection): List[Row]
-</code></pre><p>3つのメソッドは全て<code>Connection</code>型を引数に取るのに、呼びだす度に明示的に<code>Connection</code>オブジェクトを渡さなければいけません。ここでimplicit parameterの出番です。上のメソッド定義を</p>
+</code></pre>
+<p>3つのメソッドは全て<code>Connection</code>型を引数に取るのに、呼びだす度に明示的に<code>Connection</code>オブジェクトを渡さなければいけません。ここでimplicit parameterの出番です。上のメソッド定義を</p>
 <pre><code class="lang-scala"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">readRecordsFromTable</span></span>(columnName: <span class="hljs-type">String</span>, tableName: <span class="hljs-type">String</span>)(<span class="hljs-keyword">implicit</span> connection: <span class="hljs-type">Connection</span>): <span class="hljs-type">List</span>[<span class="hljs-type">Record</span>]
 <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">writeRecordsToTable</span></span>(records: <span class="hljs-type">List</span>[<span class="hljs-type">Record</span>], tableName: <span class="hljs-type">String</span>)(<span class="hljs-keyword">implicit</span> connection: <span class="hljs-type">Connection</span>): <span class="hljs-type">Unit</span>
 <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">readAllFromTable</span></span>(tableName: <span class="hljs-type">String</span>, connection: <span class="hljs-type">Connection</span>)(<span class="hljs-keyword">implicit</span> connection: <span class="hljs-type">Connection</span>): <span class="hljs-type">List</span>[<span class="hljs-type">Record</span>]
@@ -655,7 +654,7 @@ sum(<span class="hljs-type">List</span>(<span class="hljs-string">"A"</span>, <s
 <span class="hljs-comment">// res14: Double = 5.0</span>
 </code></pre>
 <p>のように整数や浮動小数点数の合計値を計算することができます。これは、implicit parameterのおかげです。Scalaで型クラスを定義・使用する方法を覚えると設計の幅がグンと広がります。</p>
-<h3 id="implicit_ex4"><a name="implicit_ex4" class="plugin-anchor" href="#implicit_ex4"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="implicit_ex4"><a name="implicit_ex4" class="plugin-anchor" href="#implicit_ex4"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p><code>m: Additive[T]</code>と値<code>t1: T, t2: T, t3: T</code>は、次の条件を満たす必要があります。</p>
 <pre><code class="lang-scala">m.plus(m.zero, t1) == t1  <span class="hljs-comment">// 単位元</span>
 m.plus(t1, m.zero) == t1  <span class="hljs-comment">// 単位元</span>
@@ -663,8 +662,7 @@ m.plus(t1, m.plus(t2, t3)) == m.plus(m.plus(t1, t2), t3) <span class="hljs-comme
 </code></pre>
 <p>条件を満たす型<code>T</code>と単位元<code>zero</code>、演算<code>plus</code>を探し出し、<code>Additive[T]</code>を定義しましょう。また、条件が満たされていることを確認してみましょう。定義した<code>Additive[T]</code>を<code>implicit</code>にして、<code>T</code>の合計値を先ほどの<code>sum</code>で計算できることも確かめてみましょう。</p>
 <p>ヒント：条件を満たす型は無数にありますが、たとえば<code>x</code>座標と<code>y</code>座標からなる点を表すクラス<code>Point</code>を考えてみると良いでしょう。</p>
-<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none">
-<pre><code class="lang-scala">
+<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none"><pre><code class="lang-scala">
 <span class="hljs-class"><span class="hljs-keyword">trait</span> <span class="hljs-title">Additive</span>[<span class="hljs-type">A</span>] </span>{
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">plus</span></span>(a: <span class="hljs-type">A</span>, b: <span class="hljs-type">A</span>): <span class="hljs-type">A</span>
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">zero</span></span>: <span class="hljs-type">A</span>
@@ -694,11 +692,9 @@ m.plus(t1, m.plus(t2, t3)) == m.plus(m.plus(t1, t2), t3) <span class="hljs-comme
 println(sum(<span class="hljs-type">List</span>(<span class="hljs-type">Point</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>), <span class="hljs-type">Point</span>(<span class="hljs-number">3</span>, <span class="hljs-number">4</span>), <span class="hljs-type">Point</span>(<span class="hljs-number">5</span>, <span class="hljs-number">6</span>)))) <span class="hljs-comment">// Point(9, 12)</span>
 <span class="hljs-comment">// Point(9,12)</span>
 </code></pre>
-</div>
-<h3 id="implicit_ex5"><a name="implicit_ex5" class="plugin-anchor" href="#implicit_ex5"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+</div><h3 id="implicit_ex5"><a name="implicit_ex5" class="plugin-anchor" href="#implicit_ex5"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p><code>List[Int]</code> と <code>List[Double]</code> のsumを行うために、標準ライブラリでは何という型クラス（1つ）と型クラスのインスタンスを定義しているかを、<a href="https://www.scala-lang.org/api/current/index.html" target="_blank">Scala標準ライブラリ</a>から探して挙げなさい。</p>
-<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none">
-<p>型クラス：</p>
+<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none"><p>型クラス：</p>
 <ul>
 <li><a href="https://www.scala-lang.org/api/3.9.0/scala/math/Numeric.html" target="_blank">Numeric[T]</a></li>
 </ul>
@@ -707,8 +703,7 @@ println(sum(<span class="hljs-type">List</span>(<span class="hljs-type">Point</s
 <li><a href="https://www.scala-lang.org/api/3.9.0/scala/math/Numeric$$IntIsIntegral$.html" target="_blank">IntIsIntegral</a></li>
 <li><a href="https://www.scala-lang.org/api/3.9.0/scala/math/Numeric$$DoubleIsFractional$.html" target="_blank">DoubleIsFractional</a></li>
 </ul>
-</div>
-<h3 id="implicitの探索範囲"><a name="implicitの探索範囲" class="plugin-anchor" href="#implicitの探索範囲"><i class="fa fa-link" aria-hidden="true"></i></a>implicitの探索範囲</h3>
+</div><h3 id="implicitの探索範囲"><a name="implicitの探索範囲" class="plugin-anchor" href="#implicitの探索範囲"><i class="fa fa-link" aria-hidden="true"></i></a>implicitの探索範囲</h3>
 <p>implicit conversionやimplicit parameterの値が探索される範囲には、</p>
 <ul>
 <li>ローカルで定義されたもの</li>
@@ -784,7 +779,7 @@ res0: <span class="hljs-type">Rational</span> = <span class="hljs-type">Rational
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Implicit","level":"1.17","depth":1,"next":{"title":"型クラスへの誘い","level":"1.18","depth":1,"path":"introduction-to-typeclass.md","ref":"introduction-to-typeclass.md","articles":[]},"previous":{"title":"エラー処理","level":"1.16","depth":1,"path":"error-handling.md","ref":"error-handling.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"implicit.md","mtime":"2026-12-02T11:00:09.566Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Implicit","level":"1.17","depth":1,"next":{"title":"型クラスへの誘い","level":"1.18","depth":1,"path":"introduction-to-typeclass.md","ref":"introduction-to-typeclass.md","articles":[]},"previous":{"title":"エラー処理","level":"1.16","depth":1,"path":"error-handling.md","ref":"error-handling.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"implicit.md","mtime":"2026-12-03T09:44:09.154Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -802,11 +797,11 @@ res0: <span class="hljs-type">Rational</span> = <span class="hljs-type">Rational
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

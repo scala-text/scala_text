@@ -6,7 +6,7 @@
         <title>FutureとPromise · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -511,7 +511,8 @@ true
 false
 わざと失敗
 true
-</code></pre><p>のようになります。</p>
+</code></pre>
+<p>のようになります。</p>
 <p>以上はFuture自体の機能を理解するためのサンプルコードです。非同期プログラミングは、sbt consoleで実装するのが難しいのでファイルに書かせてもらいました。
 Futureシングルトンは関数を与えるとその関数を非同期に与える<code>Future[+T]</code>を返します。上記の実装例ではまず、1000ミリ秒待機して、<code>"Hello"</code>と<code>" future!"</code>を文字列結合するという処理を非同期に処理します。そして成功時の処理を定義した後futureが処理が終わっているかを確認し、
 futureの結果取得を5000ミリ秒間待つという処理を行った後、その結果がどうなっているのかをコンソールに出力するという処理をします。</p>
@@ -557,7 +558,8 @@ Futureが終わるまで最大5000ミリ秒を待つという書き方となり�
 true
 [ThreadName] In Success: ForkJoinPool-1-worker-5
 Hello future!
-</code></pre><p>となります。以上のコードではそれぞれのスレッド名を各箇所について出力してみました。非常に興味深い結果ですね。<code>Future</code>と<code>foreach</code>に渡した関数に関しては、
+</code></pre>
+<p>となります。以上のコードではそれぞれのスレッド名を各箇所について出力してみました。非常に興味深い結果ですね。<code>Future</code>と<code>foreach</code>に渡した関数に関しては、
 <code>ForkJoinPool-1-worker-5</code>というmainスレッドとは異なるスレッドで実行されています。</p>
 <p>つまりFutureを用いることで知らず知らずのうちのマルチスレッドのプログラミングが実行されていたということになります。また、<code>Await.ready(f, 5000.millisecond)</code>で処理を書いたことで、<code>isCompleted</code>の確認処理のほうが、
 <code>"Hello future!"</code>の文字列結合よりも先に出力されていることがわかります。これは文字列結合の方が値参照よりもコストが高いためこのようになります。</p>
@@ -720,8 +722,7 @@ callbackをFutureにすることができました。</p>
 <p>それでは、演習をやってみましょう。
 FutureやPromiseの便利な特性を利用して、0〜1000ミリ秒間のランダムな時間を待つ8個のFutureを定義し、そのうちの3つが終わり次第すぐにその3つの待ち時間を全て出力するという実装をしてみましょう。なお、この動きは、Javaの並行処理のためのユーティリティである、
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CountDownLatch.html" target="_blank">CountDownLatch</a>というクラスの動きの一部を模したものとなります。</p>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">import</span> java.util.concurrent.atomic.<span class="hljs-type">AtomicInteger</span>
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">import</span> java.util.concurrent.atomic.<span class="hljs-type">AtomicInteger</span>
 <span class="hljs-keyword">import</span> scala.concurrent.<span class="hljs-type">ExecutionContext</span>.<span class="hljs-type">Implicits</span>.global
 <span class="hljs-keyword">import</span> scala.concurrent.{<span class="hljs-type">Promise</span>, <span class="hljs-type">Future</span>}
 <span class="hljs-keyword">import</span> scala.util.<span class="hljs-type">Random</span>
@@ -747,8 +748,7 @@ FutureやPromiseの便利な特性を利用して、0〜1000ミリ秒間のラ�
   }
 }
 </code></pre>
-</div>
-<p>上記のコードを簡単に説明すると、指定された処理を行うFutureの配列を用意し、それらがそれぞれ成功した時に
+</div><p>上記のコードを簡単に説明すると、指定された処理を行うFutureの配列を用意し、それらがそれぞれ成功した時に
 AtomicIntegerで確保されているindexをアトミックにインクリメントさせながら、
 Promiseの配列のそれぞれに成功結果を定義しています。そして、最後にPromiseの配列から作り出した全てのFutureに対して、コンソールに出力をさせる処理を定義します。基本的なFutureとPromiseを使った処理で表現されていますが、ひとつ気をつけなくてはいけないのはAtomicIntegerの部分です。これはFutureに渡した関数の中では、同じスレッドが利用されているとは限らないために必要となる部分です。別なスレッドから変更される値に関しては、値を原子的に更新するようにコードを書かなければなりません。プリミティブな値に関して原子的な操作を提供するのが
 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html" target="_blank">AtomicInteger</a>というJavaのクラスとなります。<sup><a href="#fn_2" id="reffn_2">2</a></sup>
@@ -801,7 +801,7 @@ Promiseの配列のそれぞれに成功結果を定義しています。そし�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"FutureとPromise","level":"1.19","depth":1,"next":{"title":"テスト","level":"1.20","depth":1,"path":"test.md","ref":"test.md","articles":[]},"previous":{"title":"型クラスへの誘い","level":"1.18","depth":1,"path":"introduction-to-typeclass.md","ref":"introduction-to-typeclass.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"future-and-promise.md","mtime":"2026-12-02T11:00:08.356Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"FutureとPromise","level":"1.19","depth":1,"next":{"title":"テスト","level":"1.20","depth":1,"path":"test.md","ref":"test.md","articles":[]},"previous":{"title":"型クラスへの誘い","level":"1.18","depth":1,"path":"introduction-to-typeclass.md","ref":"introduction-to-typeclass.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"future-and-promise.md","mtime":"2026-12-03T09:44:08.299Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -819,11 +819,11 @@ Promiseの配列のそれぞれに成功結果を定義しています。そし�
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

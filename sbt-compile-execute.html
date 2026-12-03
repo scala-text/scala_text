@@ -6,7 +6,7 @@
         <title>sbtでプログラムをコンパイル・実行する · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -454,20 +454,22 @@
                                 <html><head></head><body><h1 id="sbtでプログラムをコンパイル・実行する"><a name="sbtでプログラムをコンパイル・実行する" class="plugin-anchor" href="#sbtでプログラムをコンパイル・実行する"><i class="fa fa-link" aria-hidden="true"></i></a>sbtでプログラムをコンパイル・実行する</h1>
 <p>前節まででは、REPLを使ってScalaのプログラムを気軽に実行してみました。この節ではScalaのプログラムをsbtでコンパイルして実行する方法を学びましょう。まずはREPLの時と同様にHello, World!を表示するプログラムを作ってみましょう。その前に、REPLを抜けましょう。REPLを抜けるには、REPLから以下のように入力します<sup><a href="#fn_1" id="reffn_1">1</a></sup>。</p>
 <pre><code>&gt;:quit
-</code></pre><p>Scala 2.10までは<code>exit</code>、Scala 2.11以降は<code>sys.exit</code>で終了することができますが、これらはREPL専用のコマンドではなく、今のプロセス自体を終了させる汎用的なメソッドなのでREPLを終了させる時には使用しないようにしましょう。</p>
+</code></pre>
+<p>Scala 2.10までは<code>exit</code>、Scala 2.11以降は<code>sys.exit</code>で終了することができますが、これらはREPL専用のコマンドではなく、今のプロセス自体を終了させる汎用的なメソッドなのでREPLを終了させる時には使用しないようにしましょう。</p>
 <pre><code class="lang-scala"><span class="hljs-class"><span class="hljs-keyword">object</span> <span class="hljs-title">HelloWorld</span> </span>{
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">main</span></span>(args: <span class="hljs-type">Array</span>[<span class="hljs-type">String</span>]): <span class="hljs-type">Unit</span> = {
     println(<span class="hljs-string">"Hello, World!"</span>)
   }
 }
 </code></pre>
-<p><code>object</code>や<code>def</code>といった新しいキーワードが出てきましたね。これらの詳しい意味はあとで説明するので、ここでは、<code>scalac</code>でコンパイルするプログラムはこのような形で定義するものと思ってください。<code>{}</code>で囲まれている部分はREPLの場合と同じ、<code>println("Hello, World!")</code> ですね。 これを<em>HelloWorld.scala</em>という名前のファイルに保存します。</p>
-<p>上記のプログラムはsbtでコンパイルし、実行することができます。ここでは<em>sandbox</em>というディレクトリを作成し、そこにプログラムを置くことにしましょう。</p>
+<p><code>object</code>や<code>def</code>といった新しいキーワードが出てきましたね。これらの詳しい意味はあとで説明するので、ここでは、<code>scalac</code>でコンパイルするプログラムはこのような形で定義するものと思ってください。<code>{}</code>で囲まれている部分はREPLの場合と同じ、<code>println("Hello, World!")</code> ですね。 これを_HelloWorld.scala_という名前のファイルに保存します。</p>
+<p>上記のプログラムはsbtでコンパイルし、実行することができます。ここでは_sandbox_というディレクトリを作成し、そこにプログラムを置くことにしましょう。</p>
 <pre><code>sandbox
 ├── HelloWorld.scala
 └── build.sbt
-</code></pre><p>以上のようにファイルを置きます。</p>
-<p>今回の<em>build.sbt</em>にはScalaのバージョンと一緒に<code>scalac</code>の警告オプションも有効にしてみましょう。</p>
+</code></pre>
+<p>以上のようにファイルを置きます。</p>
+<p>今回の_build.sbt_にはScalaのバージョンと一緒に<code>scalac</code>の警告オプションも有効にしてみましょう。</p>
 <pre><code class="lang-scala"><span class="hljs-comment">// build.sbt</span>
 scalaVersion := <span class="hljs-string">"3.9.0"</span>
 
@@ -480,9 +482,10 @@ scalacOptions ++= <span class="hljs-type">Seq</span>(<span class="hljs-string">"
 <li>型消去などでパターンマッチが有効に機能しない場合（<code>-unchecked</code>）</li>
 </ul>
 <p>などの警告の情報を詳しく出してくれるようになります。コンパイラのメッセージが親切になるので付けるようにしましょう。</p>
-<p>さて、このようにファイルを配置したら<em>sandbox</em>ディレクトリに入り、sbtを起動します。sbtを起動するには対話シェルから以下のようにコマンドを打ちます。</p>
+<p>さて、このようにファイルを配置したら_sandbox_ディレクトリに入り、sbtを起動します。sbtを起動するには対話シェルから以下のようにコマンドを打ちます。</p>
 <pre><code>$ sbt
-</code></pre><p>するとsbtのプロンプトが出て、sbtのコマンドが入力できるようになります。今回はHelloWorldのプログラムを実行するために<code>run</code>コマンドを入力してみましょう。</p>
+</code></pre>
+<p>するとsbtのプロンプトが出て、sbtのコマンドが入力できるようになります。今回はHelloWorldのプログラムを実行するために<code>run</code>コマンドを入力してみましょう。</p>
 <pre><code class="lang-scala">&gt; run
 [info] <span class="hljs-type">Compiling</span> <span class="hljs-number">1</span> <span class="hljs-type">Scala</span> source to ...
 [info] <span class="hljs-type">Running</span> <span class="hljs-type">HelloWorld</span>
@@ -492,7 +495,7 @@ scalacOptions ++= <span class="hljs-type">Seq</span>(<span class="hljs-string">"
 <p>HelloWorldプログラムがコンパイルされ、さらに実行されて<code>Hello, World!</code>と表示されました。
 <code>run</code>コマンドでは<code>main</code>メソッドを持っているオブジェクトを探して実行してくれます。</p>
 <p>またsbtの管理下のScalaプログラムは<code>console</code>コマンドでREPLから呼び出せるようになります。
-<em>HelloWorld.scala</em>と同じ場所に<em>User.scala</em>というファイルを作ってみましょう</p>
+<em>HelloWorld.scala</em>と同じ場所に_User.scala_というファイルを作ってみましょう</p>
 <pre><code class="lang-scala"><span class="hljs-comment">// User.scala</span>
 <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">User</span>(<span class="hljs-params">val name: <span class="hljs-type">String</span>, val age: <span class="hljs-type">Int</span></span>)</span>
 
@@ -500,12 +503,13 @@ scalacOptions ++= <span class="hljs-type">Seq</span>(<span class="hljs-string">"
   <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">printUser</span></span>(user: <span class="hljs-type">User</span>) = println(user.name + <span class="hljs-string">" "</span> + user.age)
 }
 </code></pre>
-<p>この<em>User.scala</em>には<code>User</code>クラスと<code>User</code>オブジェクトがあり、<code>User</code>オブジェクトには<code>User</code>の情報を表示する<code>printUser</code>メソッドがあります（クラスやオブジェクトの詳細についてはこの後の節で説明します）。</p>
+<p>この_User.scala_には<code>User</code>クラスと<code>User</code>オブジェクトがあり、<code>User</code>オブジェクトには<code>User</code>の情報を表示する<code>printUser</code>メソッドがあります（クラスやオブジェクトの詳細についてはこの後の節で説明します）。</p>
 <pre><code>sandbox
 ├── HelloWorld.scala
 ├── User.scala
 └── build.sbt
-</code></pre><p>この状態で<code>sbt console</code>でREPLを起動すると、REPLで<code>User</code>クラスや<code>User</code>オブジェクトを利用することができます。</p>
+</code></pre>
+<p>この状態で<code>sbt console</code>でREPLを起動すると、REPLで<code>User</code>クラスや<code>User</code>オブジェクトを利用することができます。</p>
 <pre><code class="lang-scala">scala&gt; <span class="hljs-keyword">val</span> u = <span class="hljs-keyword">new</span> <span class="hljs-type">User</span>(<span class="hljs-string">"dwango"</span>, <span class="hljs-number">13</span>)
 u: <span class="hljs-type">User</span> = <span class="hljs-type">User</span>@<span class="hljs-number">20</span>daebd4
 
@@ -557,7 +561,7 @@ dwango <span class="hljs-number">13</span>
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"sbtでプログラムをコンパイル・実行する","level":"1.5","depth":1,"next":{"title":"IDE(IntelliJ IDEA)","level":"1.6","depth":1,"path":"IDE.md","ref":"IDE.md","articles":[]},"previous":{"title":"Scalaの基本","level":"1.4","depth":1,"path":"basic.md","ref":"basic.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"sbt-compile-execute.md","mtime":"2026-12-02T11:00:12.972Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"sbtでプログラムをコンパイル・実行する","level":"1.5","depth":1,"next":{"title":"IDE(IntelliJ IDEA)","level":"1.6","depth":1,"path":"IDE.md","ref":"IDE.md","articles":[]},"previous":{"title":"Scalaの基本","level":"1.4","depth":1,"path":"basic.md","ref":"basic.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"sbt-compile-execute.md","mtime":"2026-12-03T09:44:11.568Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -575,11 +579,11 @@ dwango <span class="hljs-number">13</span>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

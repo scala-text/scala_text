@@ -6,7 +6,7 @@
         <title>エラー処理 · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -666,11 +666,10 @@ v1.map(i1 =&gt; v2.map(i2 =&gt; i1 * i2)).flatten
 <span class="hljs-comment">// res11: Option[Int] = None</span>
 </code></pre>
 <p>つまり、キャッシュミスでSomeの値が取れなかった際も問題なくこの処理で動きます。</p>
-<h4 id="error_handling_ex1"><a name="error_handling_ex1" class="plugin-anchor" href="#error_handling_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h4>
+<h4 id="error_handling_ex1"><a name="error_handling_ex1" class="plugin-anchor" href="#error_handling_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><code>map</code>と<code>flatten</code>を利用して、
 <code>Some(2)</code>と<code>Some(3)</code>と<code>Some(5)</code>と<code>Some(7)</code>と<code>Some(11)</code>の値をかけて、<code>Some(2310)</code>を求めてみましょう。</p>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">val</span> v2: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">3</span>)
 <span class="hljs-keyword">val</span> v3: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">5</span>)
 <span class="hljs-keyword">val</span> v4: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">7</span>)
@@ -685,8 +684,7 @@ v1.map { i1 =&gt;
   }.flatten
 }.flatten
 </code></pre>
-</div>
-<h3 id="flatmap"><a name="flatmap" class="plugin-anchor" href="#flatmap"><i class="fa fa-link" aria-hidden="true"></i></a>flatMap</h3>
+</div><h3 id="flatmap"><a name="flatmap" class="plugin-anchor" href="#flatmap"><i class="fa fa-link" aria-hidden="true"></i></a>flatMap</h3>
 <p>ここまでで、<code>map</code>と<code>flatten</code>を話しましたが、実際のプログラミングではこの両方を組み合わせて使うということが多々あります。そのためその2つを適用してくれる
 <code>flatMap</code>というメソッドがOptionには用意されています。名前は<code>flatMap</code>なのですが、意味としてはOptionに<code>map</code>をかけて<code>flatten</code>を適用してくれます。</p>
 <p>実際に先ほどの、<code>Some(3)</code>と<code>Some(5)</code>をかける例で利用してみると以下のようになります。</p>
@@ -721,11 +719,10 @@ v1.flatMap(i1 =&gt; v2.flatMap(i2 =&gt; v3.map(i3 =&gt; i1 * i2 * i3)))
 <span class="hljs-comment">// res15: Option[Int] = None</span>
 </code></pre>
 <p>以上のようになります。</p>
-<h4 id="error_handling_ex2"><a name="error_handling_ex2" class="plugin-anchor" href="#error_handling_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h4>
+<h4 id="error_handling_ex2"><a name="error_handling_ex2" class="plugin-anchor" href="#error_handling_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><code>flatMap</code>と<code>map</code>を利用して、
 <code>Some(2)</code>と<code>Some(3)</code>と<code>Some(5)</code>と<code>Some(7)</code>と<code>Some(11)</code>の値をかけて、<code>Some(2310)</code>を求めてみましょう。</p>
-<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
+<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">val</span> v2: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">3</span>)
 <span class="hljs-keyword">val</span> v3: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">5</span>)
 <span class="hljs-keyword">val</span> v4: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">7</span>)
@@ -741,8 +738,7 @@ v1.flatMap { i1 =&gt;
 }
 </code></pre>
 <p>一見してわかるように、かける値が増えるとネストが増えてあまり読みやすくありません。次に説明するfor式によって、より綺麗に書けるようになります。</p>
-</div>
-<h3 id="forを利用したflatmapのリファクタリング"><a name="forを利用したflatmapのリファクタリング" class="plugin-anchor" href="#forを利用したflatmapのリファクタリング"><i class="fa fa-link" aria-hidden="true"></i></a>forを利用したflatMapのリファクタリング</h3>
+</div><h3 id="forを利用したflatmapのリファクタリング"><a name="forを利用したflatmapのリファクタリング" class="plugin-anchor" href="#forを利用したflatmapのリファクタリング"><i class="fa fa-link" aria-hidden="true"></i></a>forを利用したflatMapのリファクタリング</h3>
 <p>Optionはコレクションのようなものだという風に言いましたが、forをOptionに使うこともできます。
 for式は実際には<code>flatMap</code>と<code>map</code>展開されて実行されるのです。</p>
 <p>何をいっているのかわかりにくいと思いますので、先ほどの
@@ -763,11 +759,10 @@ for式は実際には<code>flatMap</code>と<code>map</code>展開されて実�
 </code></pre>
 <p>実はこのfor式は先ほどの<code>flatMap</code>と<code>map</code>で書かれたものとまったく同じ動作をします。
 <code>flatMap</code>と<code>map</code>を複数回使うような場合はfor式のほうがよりシンプルに書くことができていることがわかると思います。</p>
-<h4 id="error_handling_ex3"><a name="error_handling_ex3" class="plugin-anchor" href="#error_handling_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h4>
+<h4 id="error_handling_ex3"><a name="error_handling_ex3" class="plugin-anchor" href="#error_handling_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><code>for</code>を利用して、
 <code>Some(2)</code>と<code>Some(3)</code>と<code>Some(5)</code>と<code>Some(7)</code>と<code>Some(11)</code>の値をかけて、<code>Some(2310)</code>を求めてみましょう。</p>
-<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
+<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">val</span> v1: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">2</span>)
 <span class="hljs-keyword">val</span> v2: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">3</span>)
 <span class="hljs-keyword">val</span> v3: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">5</span>)
 <span class="hljs-keyword">val</span> v4: <span class="hljs-type">Option</span>[<span class="hljs-type">Int</span>] = <span class="hljs-type">Some</span>(<span class="hljs-number">7</span>)
@@ -778,8 +773,7 @@ for式は実際には<code>flatMap</code>と<code>map</code>展開されて実�
       i4 &lt;- v4
       i5 &lt;- v5 } <span class="hljs-keyword">yield</span> i1 * i2 * i3 * i4 * i5
 </code></pre>
-</div>
-<h3 id="either"><a name="either" class="plugin-anchor" href="#either"><i class="fa fa-link" aria-hidden="true"></i></a><a href="https://github.com/scala/scala3/blob/3.9.0/library/src/scala/util/Either.scala" target="_blank">Either</a></h3>
+</div><h3 id="either"><a name="either" class="plugin-anchor" href="#either"><i class="fa fa-link" aria-hidden="true"></i></a><a href="https://github.com/scala/scala3/blob/3.9.0/library/src/scala/util/Either.scala" target="_blank">Either</a></h3>
 <p>Optionによりnullを使う必要はなくなりましたが、いっぽうでOptionでは処理が成功したかどうかしかわからないという問題があります。
 Noneの場合、値が取得できなかったことはわかりますが、エラーの状態は取得できないので、使用できるのはエラーの種類が問題にならないような場合のみです。</p>
 <p>そんなOptionと違い、エラー時にエラーの種類まで取得できるのがEitherです。
@@ -1122,7 +1116,7 @@ for式で値を取得した後、mergeメソッドにより中身を畳み込ん
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"エラー処理","level":"1.16","depth":1,"next":{"title":"Implicit","level":"1.17","depth":1,"path":"implicit.md","ref":"implicit.md","articles":[]},"previous":{"title":"ケースクラスとパターンマッチング","level":"1.15","depth":1,"path":"case-class-and-pattern-matching.md","ref":"case-class-and-pattern-matching.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"error-handling.md","mtime":"2026-12-02T11:00:06.545Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"エラー処理","level":"1.16","depth":1,"next":{"title":"Implicit","level":"1.17","depth":1,"path":"implicit.md","ref":"implicit.md","articles":[]},"previous":{"title":"ケースクラスとパターンマッチング","level":"1.15","depth":1,"path":"case-class-and-pattern-matching.md","ref":"case-class-and-pattern-matching.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"error-handling.md","mtime":"2026-12-03T09:44:06.831Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -1140,11 +1134,11 @@ for式で値を取得した後、mergeメソッドにより中身を畳み込ん
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

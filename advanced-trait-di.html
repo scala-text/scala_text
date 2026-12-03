@@ -6,7 +6,7 @@
         <title>トレイトの応用編：依存性の注入によるリファクタリング · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -726,7 +726,7 @@ Javaのインタフェースと同じような使い方ですね。</p>
 <p>これらの役割について、今回の例の<code>UserRepository</code>、<code>UserRepositoryImpl</code>、<code>UserServiceImpl</code>で考えてみます。
 Wikipedia中の「サービス」という用語と、これまでの例の中で登場するサービスという言葉は別の意味なので注意してください。</p>
 <p>まずはDIを使っていない状態のクラス図を見てみましょう。</p>
-<p><img src="img/before-di.svg" alt="DIを使っていないクラス図"></img></p>
+<p><img src="img/before-di.svg" alt="DIを使っていないクラス図"></p>
 <!---
 ```
 @startuml
@@ -747,8 +747,7 @@ UserServiceImpl --|> UserRepositoryImpl
 
 @enduml
 ```
--->
-<p>このクラス図の役割を表にしてみます。</p>
+--><p>このクラス図の役割を表にしてみます。</p>
 <table>
 <thead>
 <tr>
@@ -757,8 +756,7 @@ UserServiceImpl --|> UserRepositoryImpl
 <th>説明</th>
 </tr>
 </thead>
-<tbody>
-<tr>
+<tbody><tr>
 <td>インタフェース</td>
 <td>UserRepository</td>
 <td>抽象的なインタフェース</td>
@@ -773,12 +771,11 @@ UserServiceImpl --|> UserRepositoryImpl
 <td>UserServiceImpl</td>
 <td>UserRepositoryの利用者</td>
 </tr>
-</tbody>
-</table>
+</tbody></table>
 <p>DIを使わない状態では<code>UserRepository</code>というインタフェースが定義されているのにもかかわらず、<code>UserServiceImpl</code>は<code>UserRepositoryImpl</code>を継承することで実装も参照していました。これではせっかくインタフェースを分離した意味がありません。
 <code>UserServiceImpl</code>が<code>UserRepository</code>インタフェースだけを参照（依存）するようにすれば、具体的な実装である<code>UserRepositoryImpl</code>の変更に影響されることはありません。この問題を解決するのがDIの目的です。</p>
 <p>それではDIのインジェクタを加えて、上記のクラス図を修正しましょう。</p>
-<p><img src="img/using-di.svg" alt="DIを使うことにより修正されたクラス図"></img></p>
+<p><img src="img/using-di.svg" alt="DIを使うことにより修正されたクラス図"></p>
 <!---
 ```
 @startuml
@@ -802,8 +799,7 @@ Injector ..> UserServiceImpl
 
 @enduml
 ```
--->
-<p>謎のインジェクタの登場により<code>UserServiceImpl</code>から<code>UserRepositoryImpl</code>への参照がなくなりました。おそらくインジェクタは何らかの手段でサービスである<code>UserRepositoryImpl</code>（Dependency）をクライアントである<code>UserServiceImpl</code>に渡しています（Injection）。このインジェクタの動作を指して「Dependency Injection」と呼ぶわけです。そして、このインジェクタをどうやって実現するか、それがDI技術の核心に当たります。</p>
+--><p>謎のインジェクタの登場により<code>UserServiceImpl</code>から<code>UserRepositoryImpl</code>への参照がなくなりました。おそらくインジェクタは何らかの手段でサービスである<code>UserRepositoryImpl</code>（Dependency）をクライアントである<code>UserServiceImpl</code>に渡しています（Injection）。このインジェクタの動作を指して「Dependency Injection」と呼ぶわけです。そして、このインジェクタをどうやって実現するか、それがDI技術の核心に当たります。</p>
 <h3 id="依存性の注入の利点"><a name="依存性の注入の利点" class="plugin-anchor" href="#依存性の注入の利点"><i class="fa fa-link" aria-hidden="true"></i></a>依存性の注入の利点</h3>
 <p>では、この依存性の注入を使うとどのような利点があるのでしょうか。</p>
 <p>1つはクライアントがインタフェースだけを参照することにより、具体的な実装への参照が少なくなり <strong>コンポーネント同士が疎結合になる</strong> という点が挙げられます。たとえば<code>UserRepositoryImpl</code>のクラス名やパッケージ名が変更されても<code>UserServiceImpl</code>には何の影響もなくなります。</p>
@@ -859,7 +855,7 @@ DIは特に大規模システムの構築に欠かせない技術であると言
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"トレイトの応用編：依存性の注入によるリファクタリング","level":"1.23","depth":1,"next":{"title":"付録：様々な型クラスの紹介","level":"1.24","depth":1,"path":"typeclass.md","ref":"typeclass.md","articles":[]},"previous":{"title":"S99の案内","level":"1.22","depth":1,"path":"exercises.md","ref":"exercises.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"advanced-trait-di.md","mtime":"2026-12-02T10:59:12.793Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"トレイトの応用編：依存性の注入によるリファクタリング","level":"1.23","depth":1,"next":{"title":"付録：様々な型クラスの紹介","level":"1.24","depth":1,"path":"typeclass.md","ref":"typeclass.md","articles":[]},"previous":{"title":"S99の案内","level":"1.22","depth":1,"path":"exercises.md","ref":"exercises.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"advanced-trait-di.md","mtime":"2026-12-03T09:43:26.379Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -877,11 +873,11 @@ DIは特に大規模システムの構築に欠かせない技術であると言
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

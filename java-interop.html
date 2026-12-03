@@ -6,7 +6,7 @@
         <title>Javaとの相互運用 · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -474,13 +474,11 @@
 <p>と記述することができます。</p>
 <h4 id="練習問題"><a name="練習問題" class="plugin-anchor" href="#練習問題"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><code>java.util.HashSet</code>クラスのインスタンスを<code>new</code>を使って生成してみましょう。</p>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">import</span> java.util.<span class="hljs-type">HashSet</span>
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">import</span> java.util.<span class="hljs-type">HashSet</span>
 <span class="hljs-keyword">val</span> set = <span class="hljs-keyword">new</span> <span class="hljs-type">HashSet</span>[<span class="hljs-type">String</span>]
 <span class="hljs-comment">// set: HashSet[String] = []</span>
 </code></pre>
-</div>
-<h3 id="インスタンスメソッドの呼び出し"><a name="インスタンスメソッドの呼び出し" class="plugin-anchor" href="#インスタンスメソッドの呼び出し"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンスメソッドの呼び出し</h3>
+</div><h3 id="インスタンスメソッドの呼び出し"><a name="インスタンスメソッドの呼び出し" class="plugin-anchor" href="#インスタンスメソッドの呼び出し"><i class="fa fa-link" aria-hidden="true"></i></a>インスタンスメソッドの呼び出し</h3>
 <p>インスタンスメソッドの呼び出しも同様です。</p>
 <pre><code class="lang-java">list.add(<span class="hljs-string">"Hello"</span>);
 list.add(<span class="hljs-string">"World"</span>);
@@ -494,24 +492,21 @@ list.add(<span class="hljs-string">"World"</span>)
 <p>と同じです。</p>
 <h4 id="練習問題"><a name="練習問題" class="plugin-anchor" href="#練習問題"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h4>
 <p><code>java.lang.System</code> クラスのフィールド <code>out</code> のインスタンスメソッド <code>println</code> を引数 <code>"Hello, World!"</code> として呼びだしてみましょう。</p>
-<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-type">System</span>.out.println(<span class="hljs-string">"Hello, World!"</span>)
+<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none"><pre><code class="lang-scala"><span class="hljs-type">System</span>.out.println(<span class="hljs-string">"Hello, World!"</span>)
 </code></pre>
-</div>
-<h4 id="staticメソッドの呼び出し"><a name="staticメソッドの呼び出し" class="plugin-anchor" href="#staticメソッドの呼び出し"><i class="fa fa-link" aria-hidden="true"></i></a>staticメソッドの呼び出し</h4>
+</div><h4 id="staticメソッドの呼び出し"><a name="staticメソッドの呼び出し" class="plugin-anchor" href="#staticメソッドの呼び出し"><i class="fa fa-link" aria-hidden="true"></i></a>staticメソッドの呼び出し</h4>
 <p>staticメソッドの呼び出しもJavaの場合とほとんど同様にできますが、1つ注意点があります。それは、Scalaではstaticメソッドは継承されない（というよりstaticメソッドという概念がない）ということです。これは、クラスAがstaticメソッドfooを持っていたとして、Aを継承したBに対して<code>B.foo()</code>とすることはできず、<code>A.foo()</code>としなければならないという事を意味します。それ以外の点についてはJavaの場合とほぼ同じです。</p>
 <p>現在時刻をミリ秒単位で取得する<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#currentTimeMillis%28%29" target="_blank"><code>System.currentTimeMillis()</code></a>をScalaから呼び出してみましょう。</p>
 <pre><code>scala&gt; System.currentTimeMillis()
 res0: Long = 1416357548906
-</code></pre><p>表示される値はみなさんのマシンにおける時刻に合わせて変わりますが、問題なく呼び出せているはずです。</p>
+</code></pre>
+<p>表示される値はみなさんのマシンにおける時刻に合わせて変わりますが、問題なく呼び出せているはずです。</p>
 <h5 id="練習問題"><a name="練習問題" class="plugin-anchor" href="#練習問題"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h5>
 <p><code>java.lang.System</code>クラスのstaticメソッド<code>exit()</code>を引数 <code>0</code>  として呼びだしてみましょう。どのような結果になるでしょうか。</p>
-<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-type">System</span>.exit(<span class="hljs-number">0</span>)
+<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none"><pre><code class="lang-scala"><span class="hljs-type">System</span>.exit(<span class="hljs-number">0</span>)
 </code></pre>
 <p>実行中のScalaプログラム（プロセス）が終了する。</p>
-</div>
-<h4 id="staticフィールドの参照"><a name="staticフィールドの参照" class="plugin-anchor" href="#staticフィールドの参照"><i class="fa fa-link" aria-hidden="true"></i></a>staticフィールドの参照</h4>
+</div><h4 id="staticフィールドの参照"><a name="staticフィールドの参照" class="plugin-anchor" href="#staticフィールドの参照"><i class="fa fa-link" aria-hidden="true"></i></a>staticフィールドの参照</h4>
 <p>staticフィールドの参照もJavaの場合と基本的に同じですが、staticメソッドの場合と同じ注意点が当てはまります。つまり、staticフィールドは継承されない、ということです。たとえば、Javaでは <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/javax/swing/JFrame.html" target="_blank"><code>JFrame.EXIT_ON_CLOSE</code></a> が継承されることを利用して、</p>
 <pre><code class="lang-java"><span class="hljs-keyword">import</span> javax.swing.JFrame;
 
@@ -534,10 +529,8 @@ res0: Long = 1416357548906
 <p>現実のプログラミングでは、Scalaの標準ライブラリだけでは必要なライブラリが不足している場面に多々遭遇しますが、そういう場合は既にあるサードパーティのScalaライブラリかJavaライブラリを直接呼びだすのが基本になります。</p>
 <h5 id="練習問題"><a name="練習問題" class="plugin-anchor" href="#練習問題"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h5>
 <p>ScalaでJavaのstaticフィールドを参照しなければならない局面を1つ以上挙げてみましょう。</p>
-<div><button type="button" id="answer_ex4_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex4').style.display='block'; document.getElementById('answer_ex4_show_answer_button').style.display='none'; document.getElementById('answer_ex4_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex4_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex4').style.display='none'; document.getElementById('answer_ex4_show_answer_button').style.display='block'; document.getElementById('answer_ex4_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex4" style="display:none">
-<p><code>java.lang.System</code>クラスのstaticフィールド<code>err</code>を参照する場合</p>
-</div>
-<h4 id="scalaの型とjavaの型のマッピング"><a name="scalaの型とjavaの型のマッピング" class="plugin-anchor" href="#scalaの型とjavaの型のマッピング"><i class="fa fa-link" aria-hidden="true"></i></a>Scalaの型とJavaの型のマッピング</h4>
+<div><button type="button" id="answer_ex4_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex4').style.display='block'; document.getElementById('answer_ex4_show_answer_button').style.display='none'; document.getElementById('answer_ex4_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex4_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex4').style.display='none'; document.getElementById('answer_ex4_show_answer_button').style.display='block'; document.getElementById('answer_ex4_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex4" style="display:none"><p><code>java.lang.System</code>クラスのstaticフィールド<code>err</code>を参照する場合</p>
+</div><h4 id="scalaの型とjavaの型のマッピング"><a name="scalaの型とjavaの型のマッピング" class="plugin-anchor" href="#scalaの型とjavaの型のマッピング"><i class="fa fa-link" aria-hidden="true"></i></a>Scalaの型とJavaの型のマッピング</h4>
 <p>Javaの型は適切にScalaにマッピングされます。たとえば、<code>System.currentTimeMillis()</code>が返す型はlong型ですが、Scalaの標準の型である<code>scala.Long</code>にマッピングされます。Scalaの型とJavaの型のマッピングは次のようになります。</p>
 <table class="table table-bordered">
 <caption>Javaのプリミティブ型とScalaの型のマッピング</caption>
@@ -581,9 +574,7 @@ res0: Long = 1416357548906
     <td>java.lang.String</td> <td>java.lang.String</td>
   </tr>
 </tbody>
-</table>
-
-<p>Javaのすべてのプリミティブ型に対応するScalaの型が用意されていることがわかりますね！　また、<code>java.lang</code>パッケージにあるクラスは全てScalaからimport無しに使えます。</p>
+</table><p>Javaのすべてのプリミティブ型に対応するScalaの型が用意されていることがわかりますね！　また、<code>java.lang</code>パッケージにあるクラスは全てScalaからimport無しに使えます。</p>
 <p>また、参照型についてもJava同様にクラス階層の中に組み込まれています。たとえば、Javaで言う<code>int[]</code>は<code>Array[Int]</code>と書きますが、これは<code>AnyRef</code>のサブクラスです。ということは、Scala
 で<code>AnyRef</code>と書くことで<code>Array[Int]</code>を<code>AnyRef</code>型の変数に代入可能です。ユーザが定義したクラスも同様で、基本的に<code>AnyRef</code>を継承していることになっています。（ただし、value classというものがあり、それを使った場合は少し事情が異なりますがここでは詳細には触れません）</p>
 <h4 id="nullとoption"><a name="nullとoption" class="plugin-anchor" href="#nullとoption"><i class="fa fa-link" aria-hidden="true"></i></a>nullとOption</h4>
@@ -641,8 +632,7 @@ list.add(<span class="hljs-string">"B"</span>)
 <p>また、<code>scala.jdk</code>パッケージには、コレクションの変換以外の機能も提供されています。</p>
 <h5 id="練習問題"><a name="練習問題" class="plugin-anchor" href="#練習問題"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h5>
 <p><a href="https://www.scala-lang.org/api/current/scala/collection/mutable/ArrayBuffer.html" target="_blank"><code>scala.collection.mutable.ArrayBuffer</code></a>型の値を生成してから、<code>scala.jdk.CollectionConverters</code>を使って<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" target="_blank">java.util.List</a>型に変換してみましょう。なお、<code>ArrayBuffer</code>には1つ以上の要素を入れておくこととします。</p>
-<div><button type="button" id="answer_ex5_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex5').style.display='block'; document.getElementById('answer_ex5_show_answer_button').style.display='none'; document.getElementById('answer_ex5_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex5_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex5').style.display='none'; document.getElementById('answer_ex5_show_answer_button').style.display='block'; document.getElementById('answer_ex5_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex5" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">import</span> scala.collection.mutable.<span class="hljs-type">ArrayBuffer</span>
+<div><button type="button" id="answer_ex5_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex5').style.display='block'; document.getElementById('answer_ex5_show_answer_button').style.display='none'; document.getElementById('answer_ex5_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex5_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex5').style.display='none'; document.getElementById('answer_ex5_show_answer_button').style.display='block'; document.getElementById('answer_ex5_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex5" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">import</span> scala.collection.mutable.<span class="hljs-type">ArrayBuffer</span>
 <span class="hljs-keyword">import</span> scala.jdk.<span class="hljs-type">CollectionConverters</span>._
 <span class="hljs-keyword">val</span> buffer = <span class="hljs-keyword">new</span> <span class="hljs-type">ArrayBuffer</span>[<span class="hljs-type">String</span>]
 <span class="hljs-comment">// buffer: ArrayBuffer[String] = ArrayBuffer("A", "B", "C")</span>
@@ -655,8 +645,7 @@ buffer += <span class="hljs-string">"C"</span>
 <span class="hljs-keyword">val</span> list = buffer.asJava
 <span class="hljs-comment">// list: List[String] = [A, B, C]</span>
 </code></pre>
-</div>
-<h4 id="ワイルドカードと存在型"><a name="ワイルドカードと存在型" class="plugin-anchor" href="#ワイルドカードと存在型"><i class="fa fa-link" aria-hidden="true"></i></a>ワイルドカードと存在型</h4>
+</div><h4 id="ワイルドカードと存在型"><a name="ワイルドカードと存在型" class="plugin-anchor" href="#ワイルドカードと存在型"><i class="fa fa-link" aria-hidden="true"></i></a>ワイルドカードと存在型</h4>
 <p>Javaでは、</p>
 <pre><code class="lang-java"><span class="hljs-keyword">import</span> java.util.List;
 <span class="hljs-keyword">import</span> java.util.ArrayList;
@@ -685,7 +674,7 @@ buffer += <span class="hljs-string">"C"</span>
     o1.hashCode() - o2.hashCode()
   }
 }
-<span class="hljs-comment">// cmp: Comparator[_ &gt;: String &lt;: Any] = repl.MdocSession$MdocApp$$anon$23@61b2e0</span>
+<span class="hljs-comment">// cmp: Comparator[_ &gt;: String &lt;: Any] = repl.MdocSession$MdocApp$$anon$23@68ae178c</span>
 </code></pre>
 <p>より一般的には、<code>G&lt;? extends T&gt;</code> は <code>G[? &lt;: T]</code>に、<code>G&lt;? super T&gt;</code>は <code>G[? &gt;: T]</code> に置き換えることができます。Scalaのプログラム開発において、Javaのワイルドカードを含んだ型を扱いたい場合は、この機能を使いましょう。一方で、Scalaプログラムでは定義側の変位指定、つまりdeclaration-site varianceを使うべきであって、Javaと関係ない部分においてこの機能を使うのはプログラムをわかりにくくするため、避けるべきです。</p>
 <h4 id="sam変換"><a name="sam変換" class="plugin-anchor" href="#sam変換"><i class="fa fa-link" aria-hidden="true"></i></a>SAM変換</h4>
@@ -765,7 +754,7 @@ Java 8におけるラムダ式とは、関数型インタフェースと呼ば�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Javaとの相互運用","level":"1.21","depth":1,"next":{"title":"S99の案内","level":"1.22","depth":1,"path":"exercises.md","ref":"exercises.md","articles":[]},"previous":{"title":"テスト","level":"1.20","depth":1,"path":"test.md","ref":"test.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"java-interop.md","mtime":"2026-12-02T11:00:12.425Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Javaとの相互運用","level":"1.21","depth":1,"next":{"title":"S99の案内","level":"1.22","depth":1,"path":"exercises.md","ref":"exercises.md","articles":[]},"previous":{"title":"テスト","level":"1.20","depth":1,"path":"test.md","ref":"test.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"java-interop.md","mtime":"2026-12-03T09:44:11.156Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -783,11 +772,11 @@ Java 8におけるラムダ式とは、関数型インタフェースと呼ば�
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         

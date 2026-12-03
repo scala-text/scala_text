@@ -6,7 +6,7 @@
         <title>Scalaの制御構文 · Scala研修テキスト</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 7.0.2">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -28,7 +28,7 @@
                 
             
                 
-                <link rel="stylesheet" href="gitbook/gitbook-plugin-search/search.css">
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -516,11 +516,10 @@ age = <span class="hljs-number">18</span>
 </code></pre>
 <p>ただし、Unitが補われたのと同等になるのはScala 2までの仕様であって、Scala 3からは微妙に異なります。</p>
 <p><code>Unit</code>型はJavaでは<code>void</code>に相当するもので、返すべき値がないときに使われ、唯一の値<code>()</code>を持ちます。</p>
-<h3 id="control_syntax_ex1"><a name="control_syntax_ex1" class="plugin-anchor" href="#control_syntax_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="control_syntax_ex1"><a name="control_syntax_ex1" class="plugin-anchor" href="#control_syntax_ex1"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p><code>var age: Int = 5</code>という年齢を定義する変数と<code>var isSchoolStarted: Boolean = false</code>という就学を開始しているかどうかという変数を利用して、
 1歳から6歳までの就学以前の子どもの場合に“幼児です”と出力し、それ以外の場合は“幼児ではありません”と出力するコードを書いてみましょう。</p>
-<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">var</span> age: <span class="hljs-type">Int</span> = <span class="hljs-number">5</span>
+<div><button type="button" id="answer_ex1_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex1').style.display='block'; document.getElementById('answer_ex1_show_answer_button').style.display='none'; document.getElementById('answer_ex1_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex1_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex1').style.display='none'; document.getElementById('answer_ex1_show_answer_button').style.display='block'; document.getElementById('answer_ex1_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex1" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">var</span> age: <span class="hljs-type">Int</span> = <span class="hljs-number">5</span>
 <span class="hljs-comment">// age: Int = 5</span>
 <span class="hljs-keyword">var</span> isSchoolStarted: <span class="hljs-type">Boolean</span> = <span class="hljs-literal">false</span>
 <span class="hljs-comment">// isSchoolStarted: Boolean = false</span>
@@ -531,8 +530,7 @@ age = <span class="hljs-number">18</span>
 }
 <span class="hljs-comment">// 幼児です</span>
 </code></pre>
-</div>
-<h2 id="while式"><a name="while式" class="plugin-anchor" href="#while式"><i class="fa fa-link" aria-hidden="true"></i></a>while式</h2>
+</div><h2 id="while式"><a name="while式" class="plugin-anchor" href="#while式"><i class="fa fa-link" aria-hidden="true"></i></a>while式</h2>
 <p><code>while</code>式の構文はJavaのものとほぼ同じです。</p>
 <pre><code class="lang-scala"><span class="hljs-keyword">while</span> '(' &lt;条件式&gt; ')' &lt;本体式&gt;
 </code></pre>
@@ -560,7 +558,7 @@ age = <span class="hljs-number">18</span>
 <span class="hljs-comment">// i = 10</span>
 </code></pre>
 <p>Javaで <code>while</code> 文を使った場合と同様です。 <code>do while</code> 式もありますが、Javaと同様、かつScala 3からは無くなったので説明は省略します。なお、Javaの <code>break</code> 文や <code>continue</code> 文に相当する言語機能はありません。しかし、後ほど説明する高階関数を適切に利用すれば、ほとんどの場合、 <code>break</code> や <code>continue</code> は必要ありません。</p>
-<h3 id="control_syntax_ex2"><a name="control_syntax_ex2" class="plugin-anchor" href="#control_syntax_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="control_syntax_ex2"><a name="control_syntax_ex2" class="plugin-anchor" href="#control_syntax_ex2"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p><code>while</code>を利用して、0から数え上げて9まで出力して10になったらループを終了するメソッド<code>loopFrom0To9</code>を書いてみましょう。<code>loopFrom0To9</code>は次のような形になります。<code>???</code>の部分を埋めてください。</p>
 <pre><code class="lang-scala"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">loopFrom0To9</span></span>(): <span class="hljs-type">Unit</span> = {
   <span class="hljs-keyword">var</span> i = ???
@@ -569,8 +567,7 @@ age = <span class="hljs-number">18</span>
   }
 }
 </code></pre>
-<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">loopFrom0To9</span></span>(): <span class="hljs-type">Unit</span> = {
+<div><button type="button" id="answer_ex2_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex2').style.display='block'; document.getElementById('answer_ex2_show_answer_button').style.display='none'; document.getElementById('answer_ex2_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex2_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex2').style.display='none'; document.getElementById('answer_ex2_show_answer_button').style.display='block'; document.getElementById('answer_ex2_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex2" style="display:none"><pre><code class="lang-scala"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">loopFrom0To9</span></span>(): <span class="hljs-type">Unit</span> = {
   <span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>
   <span class="hljs-keyword">while</span>(i &lt; <span class="hljs-number">10</span>){
     println(i)
@@ -580,8 +577,7 @@ age = <span class="hljs-number">18</span>
 </code></pre>
 <pre><code class="lang-scala">loopFrom0To9()
 </code></pre>
-</div>
-<h2 id="return式"><a name="return式" class="plugin-anchor" href="#return式"><i class="fa fa-link" aria-hidden="true"></i></a>return式</h2>
+</div><h2 id="return式"><a name="return式" class="plugin-anchor" href="#return式"><i class="fa fa-link" aria-hidden="true"></i></a>return式</h2>
 <p><code>return</code> 式はメソッドから、途中で脱出してメソッドの呼び出し元に返り値を返すための制御構文です。</p>
 <p>Scalaでは、メソッド定義の <code>=</code> の右は式であり、それを評価した値が返り値になるため、他の多くの言語と違い、<code>return</code> 式は必須ではありません。</p>
 <p>一方で、特に手続き的にコードを書くときに <code>return</code> 式が便利なこともあります。以下は配列から、指定された要素を見つけてその添字を返すメソッドです。</p>
@@ -616,10 +612,12 @@ age = <span class="hljs-number">18</span>
 <p><code>for</code> 式の基本的な構文は次のようになります。</p>
 <pre><code>for '(' (&lt;ジェネレータ&gt;;)+ ')' &lt;本体式&gt;
 # &lt;ジェネレータ&gt; = x &lt;- &lt;式&gt; (if &lt;条件式&gt;)?
-</code></pre><p>Scala3では<code>do</code>キーワードを使用して以下のように書くこともできます。</p>
+</code></pre>
+<p>Scala3では<code>do</code>キーワードを使用して以下のように書くこともできます。</p>
 <pre><code>for (&lt;ジェネレータ&gt;;)+ do &lt;本体式&gt;
 # &lt;ジェネレータ&gt; = x &lt;- &lt;式&gt; (if &lt;条件式&gt;)?
-</code></pre><p>各 <code>ジェネレータ</code> の変数 <code>x</code> に相当する部分は、好きな名前のループ変数を使うことができます。 <code>式</code> には色々な式が書けます。ただ、現状では全てを説明しきれないため、何かの数の範囲を表す式を使えると覚えておいてください。たとえば、<code>1 to 10</code> は1から10まで（10を含む）の範囲で、 <code>1 until 10</code> は1から10まで（10を含まない）の範囲です。</p>
+</code></pre>
+<p>各 <code>ジェネレータ</code> の変数 <code>x</code> に相当する部分は、好きな名前のループ変数を使うことができます。 <code>式</code> には色々な式が書けます。ただ、現状では全てを説明しきれないため、何かの数の範囲を表す式を使えると覚えておいてください。たとえば、<code>1 to 10</code> は1から10まで（10を含む）の範囲で、 <code>1 until 10</code> は1から10まで（10を含まない）の範囲です。</p>
 <p>それでは、早速 <code>for</code> 式を使ってみましょう。</p>
 <pre><code class="lang-scala"><span class="hljs-keyword">for</span>(x &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">5</span>; y &lt;- <span class="hljs-number">1</span> until <span class="hljs-number">5</span>){
   println(<span class="hljs-string">"x = "</span> + x + <span class="hljs-string">" y = "</span> + y)
@@ -684,23 +682,22 @@ age = <span class="hljs-number">18</span>
 </code></pre>
 <p>ここでポイントとなるのは、<code>yield</code>というキーワードです。実は、<code>for</code>構文は<code>yield</code>キーワードを使うことで、コレクションの要素を加工して返すという全く異なる用途に使うことができます。特に<code>yield</code>キーワードを使った<code>for</code>式を特別に
 for-comprehensionと呼ぶことがあります。</p>
-<h3 id="control_syntax_ex3"><a name="control_syntax_ex3" class="plugin-anchor" href="#control_syntax_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="control_syntax_ex3"><a name="control_syntax_ex3" class="plugin-anchor" href="#control_syntax_ex3"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <p>1から1000までの3つの整数a, b, cについて、三辺からなる三角形が直角三角形になるような
 <code>a</code>, <code>b</code>, <code>c</code>の組み合わせを全て出力してください。直角三角形の条件にはピタゴラスの定理を利用してください。 ピタゴラスの定理とは三平方の定理とも呼ばれ、<code>a ^ 2 == b ^ 2 + c ^ 2</code>を満たす、<code>a</code>, <code>b</code>, <code>c</code> の長さの三辺を持つ三角形は、直角三角形になるというものです。</p>
-<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">for</span>(a &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>; b &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>; c &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span> <span class="hljs-keyword">if</span> a * a == b * b + c * c) {
+<div><button type="button" id="answer_ex3_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex3').style.display='block'; document.getElementById('answer_ex3_show_answer_button').style.display='none'; document.getElementById('answer_ex3_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex3_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex3').style.display='none'; document.getElementById('answer_ex3_show_answer_button').style.display='block'; document.getElementById('answer_ex3_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex3" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">for</span>(a &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>; b &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>; c &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span> <span class="hljs-keyword">if</span> a * a == b * b + c * c) {
   println((a, b, c))
 }
 </code></pre>
-</div>
-<h2 id="match式"><a name="match式" class="plugin-anchor" href="#match式"><i class="fa fa-link" aria-hidden="true"></i></a>match式</h2>
+</div><h2 id="match式"><a name="match式" class="plugin-anchor" href="#match式"><i class="fa fa-link" aria-hidden="true"></i></a>match式</h2>
 <p><code>match</code>式はJavaの<code>switch</code>のように、複数の分岐を表現できる制御構造ですが、<code>switch</code>より様々なことができます。<code>match</code>式の基本構文は</p>
 <pre><code>&lt;対象式&gt; match {
   (case &lt;パターン&gt; (if &lt;ガード&gt;)? '=&gt;'
     (&lt;式&gt; (;|&lt;改行&gt;))*
   )+
 }
-</code></pre><p>のようになりますが、この「パターン」に書ける内容が非常に多岐に渡るためです。まず、Javaのswitch-caseのような使い方をしてみます。たとえば、</p>
+</code></pre>
+<p>のようになりますが、この「パターン」に書ける内容が非常に多岐に渡るためです。まず、Javaのswitch-caseのような使い方をしてみます。たとえば、</p>
 <pre><code class="lang-scala"><span class="hljs-keyword">val</span> taro = <span class="hljs-string">"Taro"</span>
 <span class="hljs-comment">// taro: String = "Taro"</span>
 
@@ -860,20 +857,18 @@ obj <span class="hljs-keyword">match</span> {
   <span class="hljs-keyword">case</span> v: <span class="hljs-type">List</span>[?] =&gt; println(<span class="hljs-string">"List[?]"</span>)
 }
 </code></pre>
-<h3 id="control_syntax_ex4"><a name="control_syntax_ex4" class="plugin-anchor" href="#control_syntax_ex4"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題 </h3>
+<h3 id="control_syntax_ex4"><a name="control_syntax_ex4" class="plugin-anchor" href="#control_syntax_ex4"><i class="fa fa-link" aria-hidden="true"></i></a>練習問題</h3>
 <pre><code class="lang-scala"><span class="hljs-keyword">new</span> scala.util.<span class="hljs-type">Random</span>(<span class="hljs-keyword">new</span> java.security.<span class="hljs-type">SecureRandom</span>()).alphanumeric.take(<span class="hljs-number">5</span>).toList
 </code></pre>
 <p>以上のコードを利用して、 最初と最後の文字が同じ英数字であるランダムな5文字の文字列を1000回出力してください。 <code>new scala.util.Random(new java.security.SecureRandom()).alphanumeric.take(5).toList</code> という値は、呼びだす度にランダムな5個の文字（<code>Char</code>型）のリストを与えます。なお、以上のコードで生成されたリストの一部分を利用するだけでよく、最初と最後の文字が同じ英数字であるリストになるまで試行を続ける必要はありません。これは、<code>List(a, b, d, e, f)</code>が得られた場合に、<code>List(a, b, d, e, a)</code>のようにしても良いということです。 </p>
-<div><button type="button" id="answer_ex4_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex4').style.display='block'; document.getElementById('answer_ex4_show_answer_button').style.display='none'; document.getElementById('answer_ex4_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex4_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex4').style.display='none'; document.getElementById('answer_ex4_show_answer_button').style.display='block'; document.getElementById('answer_ex4_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex4" style="display:none">
-<pre><code class="lang-scala"><span class="hljs-keyword">for</span>(i &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>) {
+<div><button type="button" id="answer_ex4_show_answer_button" style="display:block" onclick="document.getElementById('answer_ex4').style.display='block'; document.getElementById('answer_ex4_show_answer_button').style.display='none'; document.getElementById('answer_ex4_hide_answer_button').style.display='block'; ">解答例を表示する</button><button type="button" id="answer_ex4_hide_answer_button" style="display:none" onclick="document.getElementById('answer_ex4').style.display='none'; document.getElementById('answer_ex4_show_answer_button').style.display='block'; document.getElementById('answer_ex4_hide_answer_button').style.display='none'; ">解答例を隠す</button></div><div id="answer_ex4" style="display:none"><pre><code class="lang-scala"><span class="hljs-keyword">for</span>(i &lt;- <span class="hljs-number">1</span> to <span class="hljs-number">1000</span>) {
   <span class="hljs-keyword">val</span> s = <span class="hljs-keyword">new</span> scala.util.<span class="hljs-type">Random</span>(<span class="hljs-keyword">new</span> java.security.<span class="hljs-type">SecureRandom</span>()).alphanumeric.take(<span class="hljs-number">5</span>).toList <span class="hljs-keyword">match</span> {
     <span class="hljs-keyword">case</span> <span class="hljs-type">List</span>(a,b,c,d,_) =&gt; <span class="hljs-type">List</span>(a,b,c,d,a).mkString
   }
   println(s)
 }
 </code></pre>
-</div>
-<p><code>match</code> 式はswitch-caseに比べてかなり強力であることがわかると思います。ですが、 <code>match</code> 式の力はそれにとどまりません。後述しますが、パターンには自分で作ったクラス（のオブジェクト）を指定することでさらに強力になります。</p>
+</div><p><code>match</code> 式はswitch-caseに比べてかなり強力であることがわかると思います。ですが、 <code>match</code> 式の力はそれにとどまりません。後述しますが、パターンには自分で作ったクラス（のオブジェクト）を指定することでさらに強力になります。</p>
 </body></html>
                                 
                                 </section>
@@ -915,7 +910,7 @@ obj <span class="hljs-keyword">match</span> {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Scalaの制御構文","level":"1.8","depth":1,"next":{"title":"クラス","level":"1.9","depth":1,"path":"class.md","ref":"class.md","articles":[]},"previous":{"title":"記法","level":"1.7","depth":1,"path":"notation.md","ref":"notation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"control-syntax.md","mtime":"2026-12-02T10:59:54.928Z","type":"markdown"},"gitbook":{"version":"7.0.2","time":"2026-12-02T11:00:20.261Z"},"basePath":".","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Scalaの制御構文","level":"1.8","depth":1,"next":{"title":"クラス","level":"1.9","depth":1,"path":"class.md","ref":"class.md","articles":[]},"previous":{"title":"記法","level":"1.7","depth":1,"path":"notation.md","ref":"notation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["include-codeblock","japanese-support","footnote-string-to-number","anchors","regexplace","forkmegithub"],"root":"./honkit","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"regexplace":{"substitutes":[{"pattern":"\u003c!-- begin answer id=\"(.*)\" style=\"(.*)\" -->","flags":"g","substitute":"\u003cdiv>\u003cbutton type=\"button\" id=\"$1_show_answer_button\" style=\"display:block\" onclick=\"document.getElementById('$1').style.display='block'; document.getElementById('$1_show_answer_button').style.display='none'; document.getElementById('$1_hide_answer_button').style.display='block'; \">解答例を表示する\u003c/button>\u003cbutton type=\"button\" id=\"$1_hide_answer_button\" style=\"display:none\" onclick=\"document.getElementById('$1').style.display='none'; document.getElementById('$1_show_answer_button').style.display='block'; document.getElementById('$1_hide_answer_button').style.display='none'; \">解答例を隠す\u003c/button>\u003c/div>\u003cdiv id=\"$1\" style=\"$2\">"},{"pattern":"\u003c!-- end answer -->","flags":"g","substitute":"\u003c/div>"}]},"search":{},"footnote-string-to-number":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"japanese-support":{},"highlight":{},"include-codeblock":{"check":false,"edit":false,"lang":"","fixlang":false,"template":"default","theme":"chrome","unindent":false},"forkmegithub":{"color":"darkblue","url":"https://github.com/scala-text/scala_text"},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"anchors":{}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"INTRODUCTION.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Scala研修テキスト","gitbook":"*"},"file":{"path":"control-syntax.md","mtime":"2026-12-03T09:43:58.295Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-03T09:44:17.512Z"},"basePath":".","book":{"language":""}}</script>
 </div>
 
         
@@ -933,11 +928,11 @@ obj <span class="hljs-keyword">match</span> {
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search-engine.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="gitbook/gitbook-plugin-search/search.js" defer></script>
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         
