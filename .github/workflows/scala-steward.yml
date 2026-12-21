@@ -19,7 +19,7 @@ jobs:
         client-id: 89662
         private-key: ${{ secrets.SCALA_TEXT_BOT_KEY }}
     - name: Launch Scala Steward
-      uses: scala-steward-org/scala-steward-action@v2.97.0
+      uses: scala-steward-org/scala-steward-action@v2.98.0
       with:
         github-token: ${{ steps.generate_token.outputs.token }}
         author-email: "74845010+scala-text-bot[bot]@users.noreply.github.com"
