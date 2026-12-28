@@ -6,11 +6,10 @@ import scala.sys.process.Process
 object Honkit extends NpmCliBase {
   val honkitBin = nodeBin / cmd("honkit")
 
-  sealed trait Format {def command: String}
-  object Format {
-    case object Html extends Format { def command = s"build $bookJsonDir $bookDestDir/_book" }
-    case object Epub extends Format { def command = s"epub  $bookJsonDir $bookDestDir/scala_text.epub" }
-    case object Pdf extends Format { def command = s"pdf  $bookJsonDir $bookDestDir/scala_text.pdf" }
+  enum Format(val command: String) {
+    case Html extends Format(s"build $bookJsonDir $bookDestDir/_book")
+    case Epub extends Format(s"epub  $bookJsonDir $bookDestDir/scala_text.epub")
+    case Pdf extends Format(s"pdf  $bookJsonDir $bookDestDir/scala_text.pdf")
   }
 
   def buildBook(format: Format) = Def.inputTask[Unit] {
